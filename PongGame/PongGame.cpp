@@ -145,7 +145,7 @@ int main()
                         window.close();
                     }
                     else {
-                        state == GameState::MENU;
+                        state = GameState::MENU;
                     }
                 if (state == GameState::MENU) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::W) {
