@@ -1,23 +1,24 @@
 ﻿  PongGame.cpp
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(19,17): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(19,17): warning C4244:         with
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(19,17): warning C4244:         [
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(19,17): warning C4244:             T=unsigned int
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(19,17): warning C4244:         ]
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(20,18): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(20,18): warning C4244:         with
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(20,18): warning C4244:         [
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(20,18): warning C4244:             T=unsigned int
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(20,18): warning C4244:         ]
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(27,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(27,17): warning C4566: character represented by universal-character-name '\u1EA3' cannot be represented in the current code page (1252)
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(44,36): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(53,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(61,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(61,17): warning C4566: character represented by universal-character-name '\u1EDF' cannot be represented in the current code page (1252)
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(96,38): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(123,35): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(148,31): warning C4553: '==': result of expression not used; did you intend '='?
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(152,66): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
-C:\Users\HP\source\repos\PongGame_LearningSFML\PongGame\PongGame.cpp(251,44): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-  PongGame.vcxproj -> C:\Users\HP\source\repos\PongGame_LearningSFML\x64\Debug\PongGame.exe
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(19,17): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(19,17): warning C4244:         with
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(19,17): warning C4244:         [
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(19,17): warning C4244:             T=unsigned int
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(19,17): warning C4244:         ]
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(20,18): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(20,18): warning C4244:         with
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(20,18): warning C4244:         [
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(20,18): warning C4244:             T=unsigned int
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(20,18): warning C4244:         ]
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(27,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(27,17): warning C4566: character represented by universal-character-name '\u1EA3' cannot be represented in the current code page (1252)
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(44,36): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(53,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(61,17): warning C4566: character represented by universal-character-name '\u1EC3' cannot be represented in the current code page (1252)
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(61,17): warning C4566: character represented by universal-character-name '\u1EDF' cannot be represented in the current code page (1252)
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(96,38): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(123,35): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(148,31): warning C4553: '==': result of expression not used; did you intend '='?
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(152,66): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\HP\source\repos\backgroundTest\PongGame\PongGame.cpp(251,44): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+  LINK : C:\Users\HP\source\repos\backgroundTest\x64\Debug\PongGame.exe not found or not built by the last incremental link; performing full link
+  PongGame.vcxproj -> C:\Users\HP\source\repos\backgroundTest\x64\Debug\PongGame.exe
