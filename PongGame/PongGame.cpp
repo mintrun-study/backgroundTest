@@ -3,17 +3,26 @@
 #include <iostream>
 using namespace std;
 
+enum class GameState {
+    MENU,
+    PLAYING,
+    SETTINGS,
+    ABOUT,
+    LOADGAME
+};
+
 int main()
 {
     // Tạo cửa sổ game
-    sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "It's work", sf::Style::Default,sf::State::Fullscreen);
+    sf::RenderWindow window(sf::VideoMode({1600,900}), "Caro Game", sf::Style::Default,sf::State::Windowed);
     sf::Vector2u size = window.getSize();
     float Width = size.x;
     float Height = size.y;
+    window.setFramerateLimit(60);
 
     // ===== Background =====
     sf::Texture bgTexture;
-    if (!bgTexture.loadFromFile("../assets/fruit.jpg"))
+    if (!bgTexture.loadFromFile("../assets/bg.png"))
     {
         cerr << "Không thể load ảnh background.jpg trong folder assets!\n";
         return EXIT_FAILURE;
@@ -32,10 +41,10 @@ int main()
 
     sf::Text Message(font);
     Message.setFont(font);
-    Message.setCharacterSize(60);
+    Message.setCharacterSize(Height/20);
     Message.setFillColor(sf::Color::Green);
     Message.setString("Press Space to Play");
-    Message.setPosition({ Width / 2 - 250, Height / 2 + 100 });
+    Message.setPosition({ Width / 2 - 300, Height / 2 + 200 });
 
     // ===== Âm thanh =====
     sf::SoundBuffer move;
@@ -56,7 +65,10 @@ int main()
     music.play();
 
     // ===== Game State =====
+    GameState state = GameState::MENU;
     bool isPlaying = false;
+    float speed = 400.f;
+    sf::Clock clock;
 
     // ===== Đối tượng trong game =====
     sf::CircleShape circle(100.f);
@@ -66,14 +78,60 @@ int main()
     circle.setOutlineColor({ 0, 255, 0 });
     circle.setOrigin({ circle.getRadius(), circle.getRadius() });
 
-    float speed = 400.f;
-    sf::Clock clock;
-    float deltatime = 0;
+    //Menu setup
+    vector<string> menuItems = { "New Game", "Load Game", "Settings","ABOUT", "Exit"};
+    vector<sf::Text> texts;
+    vector<sf::RectangleShape> boxes;
+    int selected = 0;
+
+    float startY = Height / 2.f - (menuItems.size() * (Height / 10.f)) / 2.f;
+    float spacing = Height / 9;
+
+
+    for (int i = 0; i < menuItems.size(); ++i)
+    {
+        float posY = startY + i * spacing +150;
+        sf::Text text(font);
+        text.setString(menuItems[i]);
+        text.setCharacterSize(Height / 20);
+        sf::FloatRect bounds = text.getLocalBounds();
+        text.setOrigin({ bounds.size.x / 2, bounds.size.y / 2 });
+        text.setFillColor(i == selected ? sf::Color::Cyan : sf::Color::White);
+        text.setPosition({ Width / 2,posY });
+        texts.push_back(text);
+
+        float boxWidth = Width / 3;
+        float boxHeight = Height / 12;
+        sf::RectangleShape box({ boxWidth,boxHeight });
+        box.setOrigin({ boxWidth / 2,boxHeight / 2 });
+        box.setPosition({ Width / 2,posY });
+
+        if (i == selected) {
+            box.setFillColor(sf::Color({ 100,100,255,180 }));
+        }
+        else {
+            box.setFillColor(sf::Color({ 50,80,120,140 }));
+        }
+            box.setOutlineThickness(3);
+            box.setOutlineColor(sf::Color::White);
+
+            boxes.push_back(box);
+    }
+
+    sf::Text title(font);
+    title.setString("CARO GAME");
+    title.setCharacterSize(Height / 10);
+    sf::FloatRect titleBounds = title.getLocalBounds();
+    title.setOrigin({ titleBounds.size.x / 2, titleBounds.size.y / 2 });
+    title.setPosition({ Width / 2.f, Height / 5.f });
+    title.setFillColor(sf::Color::Yellow);
+    title.setOutlineColor(sf::Color::Black);
+    title.setOutlineThickness(6);
 
     // ===== Game Loop =====
     while (window.isOpen())
     {
-        deltatime = clock.restart().asSeconds();
+        float deltatime = clock.restart().asSeconds();
 
         while (const std::optional event = window.pollEvent())
         {
@@ -83,38 +141,74 @@ int main()
             else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
             {
                 if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
-                    window.close();
-
-                if (keyPressed->scancode == sf::Keyboard::Scancode::Space)
-                {
-                    if (isPlaying)
-                    {
-                        isPlaying = false;
-                        Message.setString("Game Paused - Press Space to continue");
-                        Message.setFillColor(sf::Color::Yellow);
+                    if (state == GameState::MENU) {
+                        window.close();
                     }
-                    else
-                    {
-                        isPlaying = true;
-                        circle.setPosition({ Width / 2, Height / 2 });
-                        Message.setString("Playing...");
-                        Message.setFillColor(sf::Color::Green);
+                    else {
+                        state == GameState::MENU;
+                    }
+                if (state == GameState::MENU) {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::W) {
+                        selected = (selected - 1 + texts.size()) % texts.size();
+                    }
+                    else if (keyPressed->scancode == sf::Keyboard::Scancode::S) {
+                        selected = (selected + 1) % texts.size();
+                    }
+                    else if (keyPressed->scancode == sf::Keyboard::Scancode::Enter) {
+                        sfx.play();
+                        string chosen = menuItems[selected];
+                        if (chosen == "New Game") {
+                            state = GameState::PLAYING;
+                            isPlaying = true;
+                            circle.setPosition({ Width / 2,Height / 2 });
+                        }
+                        else if (chosen == "Exit") {
+                            window.close();
+                        }
+                        else if (chosen == "Settings") state = GameState::SETTINGS;
+                        else if (chosen == "About") state = GameState::ABOUT;
+                        else if (chosen == "Load Game") state = GameState::LOADGAME;
+                    }
+
+
+                    //Update highlight
+                    for (int i = 0; i < texts.size(); i++) {
+                        bool isSelected = (i == selected);
+
+                        texts[i].setFillColor(isSelected ? sf::Color::Cyan : sf::Color::White);
+
+                        if (isSelected) {
+                            boxes[i].setFillColor(sf::Color(100, 180, 255, 200)); // sáng hơn khi chọn
+                            boxes[i].setScale({ 1.1f,1.1f });
+                        }
+                        else {
+                            boxes[i].setFillColor(sf::Color(50, 80, 120, 140));
+                            boxes[i].setScale({ 1,1 });
+                        }
                     }
                 }
-            }
 
-            // Nếu người dùng resize cửa sổ → scale lại background
-            if (const auto* resized = event->getIf<sf::Event::Resized>())
-            {
-                sf::Vector2u newSize(resized->size.x, resized->size.y);
-                float newScaleX = static_cast<float>(newSize.x) / texSize.x;
-                float newScaleY = static_cast<float>(newSize.y) / texSize.y;
-                background.setScale({ newScaleX, newScaleY });
+                else if (state == GameState::PLAYING) {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Space)
+                    {
+                        if (isPlaying)
+                        {
+                            Message.setString("Game Paused - Press Space to continue");
+                            Message.setFillColor(sf::Color::Yellow);
+                        }
+                        else
+                        {
+                            Message.setString("Playing...");
+                            Message.setFillColor(sf::Color::Green);
+                        }
+                        isPlaying = !isPlaying;
+                    }
+                }
             }
         }
 
         // ===== Logic game =====
-        if (isPlaying)
+        if (state == GameState::PLAYING && isPlaying)
         {
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::S))
             {
@@ -135,13 +229,29 @@ int main()
         }
 
         // ===== Render =====
-        // ===== Render (phần bị thiếu của em) =====
         window.clear();           // xóa frame cũ
         window.draw(background);  // vẽ background
-        if (isPlaying)
-            window.draw(circle);  // vẽ hình tròn khi chơi
-        else
+        if (state == GameState::MENU) {
+            window.draw(title);// vẽ hình tròn khi chơi
+            for (int i = 0;i<texts.size();i++) {
+                window.draw(boxes[i]);
+                window.draw(texts[i]);
+            }
+        }
+        else if (state == GameState::PLAYING) {
+            if (isPlaying) {
+                window.draw(circle);
+            }
             window.draw(Message); // vẽ chữ khi dừng
+        }
+        else {
+            sf::Text Annouce(font);
+            Annouce.setString("COMING SOON");
+            Annouce.setPosition({ Width / 2 - 200,Height / 2 });
+            Annouce.setCharacterSize(Height/10);
+            Annouce.setFillColor(sf::Color::Red);
+            window.draw(Annouce);
+        }
         window.display();         // hiển thị khung hình mới
     }
 }
